@@ -90,7 +90,7 @@ python -m venv .venv-exp4
 
 ![LeNet 的交叉熵与准确率曲线](exp5/result/loss_acc_curve.png)
 
-- [实验五报告和复现命令](exp5/readme.md)
+- [实验五报告](exp5/readme.md)
 - [实验 Notebook](exp5/code.ipynb)
 - [可运行源码](exp5/experiment.py)
 - [实验指标](exp5/result/summary.json)

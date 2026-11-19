@@ -95,20 +95,3 @@ optimizer.step()
 ## 四、实验总结与心得
 
 用固定灰度范围绘图，可以直接比较通道间的响应。如果每个通道单独缩放灰度，较弱的响应也可能显得很突出。若要判断某个通道是否对一类数字有稳定响应，需要比较同类和不同类的多张图像。
-
-## 附录　复现方法
-
-使用 Python 3.12，在仓库根目录运行以下 PowerShell 命令。已有实验四的 Python 环境也可直接运行，其中 PyTorch 和 torchvision 的版本相同。
-
-```powershell
-python -m venv .venv-exp5
-.\.venv-exp5\Scripts\python.exe -m pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu126
-.\.venv-exp5\Scripts\python.exe -m pip install -r exp5/requirements.txt
-.\.venv-exp5\Scripts\python.exe exp5/experiment.py
-```
-
-上面的安装命令适用于支持 CUDA 12.6 的 NVIDIA 环境。使用 CPU 时，将 PyTorch 安装命令中的索引改为 `https://download.pytorch.org/whl/cpu`，运行脚本时加上 `--device cpu`。[PyTorch 官方安装说明](https://pytorch.org/get-started/locally/)
-
-首次运行会下载 MNIST 到 `exp5/.local/data`。可用 `--data-dir exp4/.local/data` 复用实验四的数据。默认写入 `exp5/result`。用 `--output-dir exp5/.local/rerun` 可将重新训练的结果写入本地目录。
-
-在 Jupyter 中选择安装上述依赖的 Python 内核，从仓库根目录或 `exp5` 目录运行 Notebook。Notebook 默认读取交付的权重和图表，并用权重重新提取示例特征。将 `RETRAIN` 设为 `True` 后会重新训练，并把结果写到 `exp5/.local/notebook_result`。
