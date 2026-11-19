@@ -83,3 +83,14 @@ python -m venv .venv-exp4
 上述安装命令适用于支持 CUDA 12.6 的 NVIDIA 环境。CPU 环境可将 PyTorch 安装命令中的索引改为 `https://download.pytorch.org/whl/cpu`，然后运行 `exp4/experiment.py --device cpu`。首次运行下载 MNIST 到 `exp4/.local/data`，之后复用缓存。依赖安装方式见 [PyTorch 官方说明](https://pytorch.org/get-started/locally/)。
 
 使用 `--model baseline` 或 `--model improved` 可单独训练一组。两组的训练轮数、批量大小、随机种子和运行环境等公共配置一致时，脚本会生成对比图。从仓库根目录或 `exp4` 目录运行 Notebook，可加载权重并查看结果。将 `RETRAIN` 设为 `True` 可重新训练。
+
+## 实验五　卷积神经网络
+
+在 MNIST 上训练 LeNet 风格的卷积神经网络，共 30 轮。末轮在 10,000 张测试图像上的准确率为 98.93%，正确分类 9893 张。实验还保存了混淆矩阵以及两层卷积和两层平均池化的特征图。
+
+![LeNet 的交叉熵与准确率曲线](exp5/result/loss_acc_curve.png)
+
+- [实验五报告和复现命令](exp5/readme.md)
+- [实验 Notebook](exp5/code.ipynb)
+- [可运行源码](exp5/experiment.py)
+- [实验指标](exp5/result/summary.json)

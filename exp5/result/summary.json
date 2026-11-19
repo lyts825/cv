@@ -1,0 +1,63 @@
+{
+  "version": "0.4.0",
+  "model": "LeNet",
+  "parameters": 61706,
+  "settings": {
+    "epochs": 30,
+    "batch_size": 512,
+    "seed": 2026,
+    "optimizer": "Adam",
+    "learning_rate": 0.01
+  },
+  "environment": {
+    "python": "3.12.10",
+    "system": "Windows",
+    "torch": "2.14.0+cu126",
+    "torchvision": "0.29.0+cu126",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "device": "cuda",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU"
+  },
+  "dataset": {
+    "train_size": 60000,
+    "test_size": 10000
+  },
+  "final_epoch": {
+    "epoch": 30,
+    "train_loss": 0.017783565266927082,
+    "train_accuracy": 0.9942,
+    "test_loss": 0.03705389404296875,
+    "test_accuracy": 0.9893,
+    "correct": 9893,
+    "incorrect": 107
+  },
+  "feature_sample": {
+    "index": 0,
+    "true_digit": 7,
+    "predicted_digit": 7,
+    "shapes": {
+      "conv1": [
+        6,
+        28,
+        28
+      ],
+      "pool1": [
+        6,
+        14,
+        14
+      ],
+      "conv2": [
+        16,
+        10,
+        10
+      ],
+      "pool2": [
+        16,
+        5,
+        5
+      ]
+    }
+  }
+}
