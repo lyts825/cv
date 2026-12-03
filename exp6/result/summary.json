@@ -1,0 +1,99 @@
+{
+  "dataset": "Fashion-MNIST",
+  "train_samples": 6000,
+  "test_samples": 1000,
+  "subset_divisor": 10,
+  "subset_seed": 42,
+  "training_seed": 42,
+  "input_shape": [
+    3,
+    299,
+    299
+  ],
+  "input_range": [
+    -1,
+    1
+  ],
+  "epochs": 10,
+  "batch_size": 16,
+  "optimizer": "Adam",
+  "auxiliary_classifier": false,
+  "precision": "BF16 autocast",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "python": "3.12.13",
+  "torch": "2.14.0+cu126",
+  "torchvision": "0.29.0+cu126",
+  "models": {
+    "pretrained": {
+      "initial_weights": "IMAGENET1K_V1",
+      "learning_rate": 0.0001,
+      "trainable_parameters": 21806058,
+      "final": {
+        "model": "pretrained",
+        "epoch": 10,
+        "train_loss": 0.06118328348795573,
+        "train_correct": 5891,
+        "train_accuracy": 0.9818333333333333,
+        "test_loss": 0.260976318359375,
+        "test_correct": 937,
+        "test_accuracy": 0.937
+      },
+      "highest_test_accuracy": {
+        "model": "pretrained",
+        "epoch": 10,
+        "train_loss": 0.06118328348795573,
+        "train_correct": 5891,
+        "train_accuracy": 0.9818333333333333,
+        "test_loss": 0.260976318359375,
+        "test_correct": 937,
+        "test_accuracy": 0.937
+      },
+      "lowest_test_loss": {
+        "model": "pretrained",
+        "epoch": 10,
+        "train_loss": 0.06118328348795573,
+        "train_correct": 5891,
+        "train_accuracy": 0.9818333333333333,
+        "test_loss": 0.260976318359375,
+        "test_correct": 937,
+        "test_accuracy": 0.937
+      }
+    },
+    "scratch": {
+      "initial_weights": "random",
+      "learning_rate": 0.001,
+      "trainable_parameters": 21806058,
+      "final": {
+        "model": "scratch",
+        "epoch": 10,
+        "train_loss": 0.3270623575846354,
+        "train_correct": 5305,
+        "train_accuracy": 0.8841666666666667,
+        "test_loss": 0.40696661376953125,
+        "test_correct": 860,
+        "test_accuracy": 0.86
+      },
+      "highest_test_accuracy": {
+        "model": "scratch",
+        "epoch": 9,
+        "train_loss": 0.34217154947916667,
+        "train_correct": 5268,
+        "train_accuracy": 0.878,
+        "test_loss": 0.36739324951171876,
+        "test_correct": 870,
+        "test_accuracy": 0.87
+      },
+      "lowest_test_loss": {
+        "model": "scratch",
+        "epoch": 8,
+        "train_loss": 0.3693984781901042,
+        "train_correct": 5187,
+        "train_accuracy": 0.8645,
+        "test_loss": 0.34434136962890627,
+        "test_correct": 868,
+        "test_accuracy": 0.868
+      }
+    }
+  }
+}

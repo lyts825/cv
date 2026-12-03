@@ -94,3 +94,15 @@ python -m venv .venv-exp4
 - [实验 Notebook](exp5/code.ipynb)
 - [可运行源码](exp5/experiment.py)
 - [实验指标](exp5/result/summary.json)
+
+## 实验六　Inception-v3 与迁移学习
+
+在 Fashion-MNIST 的固定子集上训练 Inception-v3。用 6000 张图像训练，用 1000 张图像测试。ImageNet 预训练和随机初始化两组各训练 10 轮，末轮测试准确率分别为 93.70% 和 86.00%。
+
+![两组 Inception-v3 的测试损失和准确率](exp6/result/comparison.png)
+
+- [实验六报告与复现命令](exp6/readme.md)
+- [预训练模型 Notebook](exp6/code1.ipynb)
+- [两组对比 Notebook](exp6/code2.ipynb)
+- [可运行源码](exp6/experiment.py)
+- [逐轮指标](exp6/result/history.csv)

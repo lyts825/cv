@@ -3,9 +3,11 @@
 /.venv/
 /.venv-exp4/
 /.venv-exp5/
+/.venv-exp6/
 /exp2/.local/
 /exp3/.local/
 /exp4/.local/
 /exp5/.local/
+/exp6/.local/
 **/__pycache__/
 **/.ipynb_checkpoints/

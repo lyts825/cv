@@ -1,0 +1,24 @@
+Layer                Module           Shape per image
+Input                                 3 × 299 × 299
+Conv2d_1a_3x3        BasicConv2d      32 × 149 × 149
+Conv2d_2a_3x3        BasicConv2d      32 × 147 × 147
+Conv2d_2b_3x3        BasicConv2d      64 × 147 × 147
+maxpool1             MaxPool2d        64 × 73 × 73
+Conv2d_3b_1x1        BasicConv2d      80 × 73 × 73
+Conv2d_4a_3x3        BasicConv2d      192 × 71 × 71
+maxpool2             MaxPool2d        192 × 35 × 35
+Mixed_5b             InceptionA       256 × 35 × 35
+Mixed_5c             InceptionA       288 × 35 × 35
+Mixed_5d             InceptionA       288 × 35 × 35
+Mixed_6a             InceptionB       768 × 17 × 17
+Mixed_6b             InceptionC       768 × 17 × 17
+Mixed_6c             InceptionC       768 × 17 × 17
+Mixed_6d             InceptionC       768 × 17 × 17
+Mixed_6e             InceptionC       768 × 17 × 17
+Mixed_7a             InceptionD       1280 × 8 × 8
+Mixed_7b             InceptionE       2048 × 8 × 8
+Mixed_7c             InceptionE       2048 × 8 × 8
+avgpool              AdaptiveAvgPool2d 2048 × 1 × 1
+dropout              Dropout          2048 × 1 × 1
+fc                   Linear           10
+Trainable parameters: 21,806,058
