@@ -101,8 +101,21 @@ python -m venv .venv-exp4
 
 ![两组 Inception-v3 的测试损失和准确率](exp6/result/comparison.png)
 
-- [实验六报告与复现命令](exp6/readme.md)
+- [实验六报告](exp6/readme.md)
 - [预训练模型 Notebook](exp6/code1.ipynb)
 - [两组对比 Notebook](exp6/code2.ipynb)
 - [可运行源码](exp6/experiment.py)
 - [逐轮指标](exp6/result/history.csv)
+
+在仓库根目录用 PowerShell 创建 Python 3.12 环境并运行实验。已有对应环境时，直接运行最后一条命令。
+
+```powershell
+py -3.12 -m venv .venv-exp6/runtime
+.\.venv-exp6\runtime\Scripts\python.exe -m pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu126
+.\.venv-exp6\runtime\Scripts\python.exe -m pip install -r exp6/requirements.txt
+.\.venv-exp6\runtime\Scripts\python.exe exp6/experiment.py --output-dir exp6/.local/replay
+```
+
+首次运行会下载 Fashion-MNIST 和 ImageNet 预训练权重，后续复用 `exp6/.local` 中的缓存。支持 BF16 的 CUDA 设备默认使用 BF16 自动混合精度。加上 `--fp32` 可使用 FP32。CPU 环境可将 PyTorch 安装索引改为 `https://download.pytorch.org/whl/cpu`，运行脚本时加上 `--device cpu`。
+
+示例命令将复现结果写入 `exp6/.local/replay`。从仓库根目录或 `exp6` 目录运行 Notebook 时，选择上述环境的 Python 内核。Notebook 默认读取交付结果。将 `RETRAIN` 设为 `True` 可重新训练。
